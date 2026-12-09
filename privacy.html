@@ -47,6 +47,7 @@
   </div>
   <ul>
     <li><b>We do not store</b> your goal or generated affirmations on our servers. The generation function processes the request and returns the result; it is not written to a database.</li>
+    <li><b>Abuse protection.</b> To limit how often the generation service can be called, it counts requests per day using a scrambled (keyed hash) form of your IP address. These counters hold no goal text and are cleared after a few days.</li>
     <li>The LLM provider processes your goal text to generate the affirmations. We do not use your input to train models, and the provider's retention practices are governed by its own terms (zero-retention options are used where available).</li>
     <li><b>Anonymous usage analytics.</b> To learn which channels bring people to Anchorly, the app sends a few anonymous events (such as "plan generated", "paywall viewed", "purchase") and your optional answer to "Where did you hear about us?" to our analytics provider, PostHog (EU region). Events carry a random identifier generated on your device that is not linked to your name, email, advertising ID or device ID, and contain no goal text or affirmations.</li>
     <li><b>Nothing else is transmitted.</b> The app contains no advertising SDKs and no social trackers.</li>
