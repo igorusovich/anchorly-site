@@ -1,72 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anchorly — Privacy Policy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchorly — AI affirmations for your actual goal</title>
+<meta name="description" content="Say your goal in your own words. Anchorly writes 30 affirmations around it and gives you 7 each day. A two-minute practice for Android.">
+<meta property="og:title" content="Anchorly — affirmations for your actual goal">
+<meta property="og:description" content="Say your goal in your own words. Get affirmations written around it.">
+<meta property="og:image" content="https://anchorly.top/img/icon.png">
+<meta name="theme-color" content="#0E0D11">
+<link rel="icon" href="img/icon.png">
 <style>
-  :root { --bg:#0E0D11; --surface:#1A1920; --border:#2E2C36; --text:#F4F2ED; --muted:#9A97A2; --gold:#D9B98C; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', sans-serif; line-height: 1.7; padding: 40px 20px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .brand { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 6px; text-align: center; margin-bottom: 12px; }
-  h1 { font-size: 30px; text-align: center; margin-bottom: 8px; letter-spacing: -0.5px; }
-  .updated { color: var(--muted); text-align: center; font-size: 13px; margin-bottom: 40px; }
-  h2 { font-size: 18px; margin: 28px 0 8px; color: var(--gold); }
-  p, li { color: #C9C7CF; font-size: 15px; margin-bottom: 10px; }
-  ul { padding-left: 20px; }
-  b, strong { color: var(--text); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 16px 0; }
-  a { color: var(--gold); }
-  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 40px; }
+  /* Palette mirrors src/lib/theme.ts */
+  :root { --bg:#0E0D11; --surface:#1A1920; --border:#2E2C36; --text:#F4F2ED; --muted:#9A97A2; --gold:#D9B98C; --danger:#C97B7B; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system, 'Segoe UI', Roboto, sans-serif; line-height:1.6; }
+  main, footer { max-width:960px; margin:0 auto; padding:0 20px; }
+  section { padding:44px 0; }
+  .brand { display:flex; align-items:center; gap:10px; padding-top:24px; color:var(--gold); font-weight:700; letter-spacing:5px; font-size:13px; }
+  .brand img { width:32px; height:32px; border-radius:8px; }
+  h1 { font-size:clamp(32px, 6vw, 52px); line-height:1.15; letter-spacing:-1px; max-width:15em; }
+  h2 { font-size:26px; margin-bottom:20px; letter-spacing:-.3px; }
+  h3 { font-size:17px; color:var(--gold); margin-bottom:4px; }
+  p { color:var(--muted); }
+  .lead { font-size:19px; margin:18px 0 8px; max-width:32em; }
+  a { color:var(--gold); }
+  .badge { display:inline-block; margin-left:-12px; }
+  .badge img { display:block; width:200px; height:auto; }
+  .fine { font-size:13px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; }
+  .example strong { display:block; margin-bottom:6px; }
+  .shots { display:grid; gap:16px; grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .shots img { width:100%; height:auto; border:1px solid var(--border); border-radius:20px; }
+  @media (max-width:640px) {
+    .shots { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; }
+    .shots img { width:68%; flex:none; scroll-snap-align:center; }
+  }
+  ul { list-style:none; }
+  li { color:var(--muted); padding-left:22px; position:relative; margin-bottom:8px; }
+  li::before { content:'✦'; position:absolute; left:0; color:var(--gold); }
+  form { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 10px; }
+  input[type=email] { flex:1 1 220px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; color:var(--text); font-size:16px; }
+  button { background:var(--gold); color:#141318; border:0; border-radius:12px; padding:14px 22px; font-size:16px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .hp { position:absolute; left:-9999px; }
+  [hidden] { display:none !important; }
+  .error { color:var(--danger); }
+  footer { border-top:1px solid var(--border); padding-top:24px; padding-bottom:40px; font-size:13px; color:var(--muted); }
+  footer p { margin-bottom:6px; font-size:13px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">ANCHORLY</div>
-  <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: October 22, 2026</div>
+<main>
+  <div class="brand"><img src="img/icon.png" alt="" width="32" height="32">ANCHORLY</div>
 
-  <p><b>The short version:</b> Anchorly stores your practice on your device. The only thing that ever leaves it is the goal you type in — it is sent to our generation service to write your personalized affirmations. We do not sell data, we do not show ads, and we do not build profiles about you.</p>
+  <section>
+    <h1>Affirmations for your actual goal.</h1>
+    <p class="lead">Say what you are working toward, in your own words. Anchorly writes your affirmations around it, so they sound like your life and not a wall of quotes.</p>
+    <a class="badge play-link" href="https://play.google.com/store/apps/details?id=com.usovigorok.vow&amp;referrer=utm_source%3Dlanding">
+      <img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
+    </a>
+    <p class="fine">3-day free trial, then €34.99/year or €7.99/month. Subscription required.</p>
+  </section>
 
-  <h2>1. Who we are</h2>
-  <p>Anchorly ("the app") is published by Igor Usovich. Questions? <b>igor.usovich89@gmail.com</b></p>
+  <section class="grid">
+    <div class="card example"><strong>“Land my first remote job”</strong><p>Your lines are about interviews, your portfolio and showing up.</p></div>
+    <div class="card example"><strong>“Run my first half marathon”</strong><p>Your lines are about training days, patience and the finish line.</p></div>
+  </section>
 
-  <h2>2. What data the app stores (on your device)</h2>
-  <ul>
-    <li>Your <b>goal</b>, the life area you picked, and your preferred voice/tone</li>
-    <li>Your <b>generated affirmations</b> and today's practice set</li>
-    <li>Your <b>streak</b> and practice history (dates, completed reps)</li>
-    <li>App settings and whether notifications were enabled</li>
-  </ul>
-  <p>This data lives in your device's local storage only. Deleting the app — or using <b>Start over</b> inside the app — removes it permanently. It is not backed up to us.</p>
+  <section>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Say your goal</h3><p>Type it the way you would tell a friend, then pick a voice: grounded, fierce, gentle or faith.</p></div>
+      <div class="card"><h3>2. Get your 30</h3><p>AI writes 30 affirmations around that goal.</p></div>
+      <div class="card"><h3>3. Practice daily</h3><p>Read a different mix of 7 each day. In the evening, write one of them once.</p></div>
+    </div>
+  </section>
 
-  <h2>3. What leaves your device (and why)</h2>
-  <div class="card">
-    <p><b>Your goal text, chosen life area, and tone</b> are sent to our serverless generation function (hosted on Supabase), which forwards them to a large-language-model provider (OpenRouter, acting as a gateway to model providers such as OpenAI) to write your personalized plan.</p>
-  </div>
-  <ul>
-    <li><b>We do not store</b> your goal or generated affirmations on our servers. The generation function processes the request and returns the result; it is not written to a database.</li>
-    <li>The LLM provider processes your goal text to generate the affirmations. We do not use your input to train models, and the provider's retention practices are governed by its own terms (zero-retention options are used where available).</li>
-    <li><b>Nothing else is transmitted.</b> The app contains no advertising SDKs, no analytics trackers, and no social trackers.</li>
-  </ul>
+  <section class="shots" aria-label="App screenshots">
+    <img src="img/goal.jpg" alt="Typing a goal and picking a voice" width="536" height="1200" loading="lazy">
+    <img src="img/home.jpg" alt="Today's seven affirmations" width="536" height="1200" loading="lazy">
+    <img src="img/evening.jpg" alt="Evening step: write one line" width="536" height="1200" loading="lazy">
+  </section>
 
-  <h2>4. Notifications</h2>
-  <p>If you allow notifications, Anchorly schedules <b>local</b> reminders on your device (morning anchor, evening write nudge). These are generated by the app itself and never involve a push server that could see your data.</p>
+  <section>
+    <h2>A two-minute practice, not a course</h2>
+    <ul>
+      <li>A streak that carries the habit, not the pressure</li>
+      <li>Home-screen widget with today's anchor line</li>
+      <li>Gentle morning and evening reminders</li>
+      <li>Share today's anchor as a card</li>
+      <li>Change your goal anytime and your streak stays</li>
+    </ul>
+  </section>
 
-  <h2>5. Purchases</h2>
-  <p>Anchorly offers an auto-renewing subscription with a free trial, processed entirely by Google Play / Apple. <b>We never see your payment details.</b> Purchase status is handled by the store and by RevenueCat, our subscription infrastructure provider, which processes anonymous subscription identifiers only. See RevenueCat's privacy policy for details.</p>
+  <section class="card">
+    <h2>On iPhone?</h2>
+    <p id="ios-soon">Anchorly is on Android today. An iOS version is planned.</p>
+    <div id="waitlist" hidden>
+      <p>Leave your email and we will write to you once when the iOS version is out.</p>
+      <form id="waitlist-form" novalidate>
+        <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="fine">We store your email only for that message. Delete it anytime by writing to us. <a href="/privacy.html">Privacy policy</a>.</p>
+    </div>
+    <p id="waitlist-status" role="status"></p>
+  </section>
+</main>
 
-  <h2>6. Children</h2>
-  <p>Anchorly is not directed at children under 13 and we do not knowingly collect data from children.</p>
+<footer>
+  <p><a href="/privacy.html">Privacy policy</a> · <a href="mailto:igor.usovich89@gmail.com">igor.usovich89@gmail.com</a></p>
+  <p>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+</footer>
 
-  <h2>7. Your rights</h2>
-  <p>Because your practice data stays on your device, you always have full control: edit your goal, or choose <b>Start over</b> to delete everything instantly. If you have privacy questions or requests, email us at <b>igor.usovich89@gmail.com</b>.</p>
+<script>
+(function () {
+  // supabase/functions/join-waitlist. Empty string hides the form.
+  var WAITLIST_URL = 'https://njwhnlatbqsbynmlmspp.supabase.co/functions/v1/join-waitlist';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.usovigorok.vow';
 
-  <h2>8. Changes to this policy</h2>
-  <p>If the policy changes materially (for example, if accounts or cloud sync are introduced), we will update this page and the in-app version date before the change takes effect.</p>
+  // Carry the visitor's channel through to the Play install referrer.
+  var query = new URLSearchParams(location.search);
+  function clean(key) {
+    var v = (query.get(key) || '').toLowerCase();
+    return /^[a-z0-9_-]{1,40}$/.test(v) ? v : '';
+  }
+  var source = clean('utm_source') || 'landing';
+  var referrer = 'utm_source=' + source;
+  ['utm_medium', 'utm_campaign'].forEach(function (key) {
+    var v = clean(key);
+    if (v) referrer += '&' + key + '=' + v;
+  });
+  document.querySelectorAll('.play-link').forEach(function (a) {
+    a.href = PLAY + '&referrer=' + encodeURIComponent(referrer);
+  });
 
-  <footer>Anchorly · affirmations for your actual goal</footer>
-</div>
+  if (!WAITLIST_URL) return;
+  var box = document.getElementById('waitlist');
+  var form = document.getElementById('waitlist-form');
+  var status = document.getElementById('waitlist-status');
+  document.getElementById('ios-soon').hidden = true;
+  box.hidden = false;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = '';
+    if (!form.email.checkValidity()) {
+      status.className = 'error';
+      status.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    var button = form.querySelector('button');
+    button.disabled = true;
+    fetch(WAITLIST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: form.email.value, website: form.website.value, source: source })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        box.hidden = true;
+        status.textContent = 'You are on the list.';
+      })
+      .catch(function () {
+        button.disabled = false;
+        status.className = 'error';
+        status.textContent = 'That did not work. Please try again.';
+      });
+  });
+})();
+</script>
 </body>
 </html>
